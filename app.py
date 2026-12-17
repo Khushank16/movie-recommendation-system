@@ -54,7 +54,7 @@ def load_artifacts():
         raise ValueError("The pickle files are not aligned with each other.")
     meta = df.drop(columns="tags").reset_index(drop=True)
     for c in ["title", "genres", "overview", "tagline"]:
-        meta[c] = meta[c].fillna("").astype(str).str.strip()
+        meta[c] = meta[c].fillna("").astype(str).map(html.unescape).str.strip()
     meta.loc[meta.overview.str.lower().isin(["no overview found.", "no overview"]), "overview"] = ""
     for c in ["popularity", "vote_average"]:  # popularity mixes strings and floats
         meta[c] = pd.to_numeric(meta[c], errors="coerce")
